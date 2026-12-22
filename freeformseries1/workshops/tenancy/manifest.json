@@ -1,5 +1,5 @@
 {
-    "workshoptitle": "Create and configure Oracle EPM Cloud FreeForm applications",
+    "workshoptitle": "Create and configure Oracle EPM Cloud FreeForm applications (including AI Skills build)",
     "help": "livelabs-help-community_us@oracle.com",
     "tutorials": [
         {
@@ -25,7 +25,11 @@
             "filename": "../../createfromscratch/createfromscratch.md"
         },
         {
-            "title": "Lab 4: Optimize FreeForm Applications",
+            "title": "Lab 4: Build FreeForm Applications using EPM AI Skills",
+            "filename": "../../optimizeconfig/epmaiskillconfig.md"
+        },
+        {
+            "title": "Lab 5: Optimize FreeForm Applications",
             "filename": "../../optimizeconfig/optimizeconfig.md"
         },
         {
