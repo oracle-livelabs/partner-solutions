@@ -7,7 +7,7 @@
 
 The workshop is a stepwise guide to create an Oracle FreeForm application in Oracle Cloud EPM. Important tips, tricks and considerations will be part of the constituent labs to empower developers and implementers address common pitfalls and doubts on when, how and what to create as FreeForm applications in Cloud EPM.
 
-Estimated Workshop Time: 40 minutes. The estimated time will vary depending on the complexity of the application being deployed.
+Estimated Workshop Time: 53 minutes. The estimated time will vary depending on the complexity of the application being deployed.
 
 Video with important prerequisite information on [***Oracle EPM Enterprise Cloud Planning***](https://www.youtube.com/watch?v=tdgeyav2yvo)
 
