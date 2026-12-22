@@ -1,91 +1,112 @@
-# Optimize configuration
+# Build a FreeForm application with EPM AI Skills
 ## Introduction
-In this lab, you will create and add members to dimensions in the FreeForm application. Additionally, you will also gather understanding of optimal FreeForm application configuration settings.  
+In this lab, you will use Oracle EPM Agent Skills to turn a short FreeForm design into a reviewed application specification. You will not change the **Scratch** application created in the previous lab. Lab 5 continues with **Scratch**.
+Estimated Lab Time: 25 minutes
 
-Estimated Lab Time: 10 minutes
-
-### About optimizing FreeForm applications
-There are certain considerations to optimize a FreeForm application. This lab will start the process of building to optimize some such configurations, one of which was already done in the previous lab for **Period** dimension during the creation of the **Scratch** FreeForm application. In addition to understanding **Period** dimension configuration, you will also be uploading additional dimensions to pave the way for follow-on optimal configurations in the following workshop and labs.
-
+### About EPM AI Skills
+Platform Skills support the application lifecycle, from a requirements document to a reviewed specification. The three Modeler skills create Custom Planning and FreeForm applications and their supported artifacts: cubes, dimensions, members, member formulas, forms, dashboards, substitution variables, and user variables. See [Platform Skills](https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/epmai/platform_skills.html).
+* **Modeler Standardize Spec** converts the design into an immutable specification, a Word document, and a Decision Audit. It does not connect to EPM Cloud.
+* **Modeler App Builder** provisions that reviewed specification, exports an existing application specification, or edits one supported component. A standardization request does not authorize provisioning.
+* **Modeler Design Report** records the observed application design after provisioning.
+An environment holds one Planning application. This workshop environment already contains **Scratch**, so this lab stops after you review the Decision Audit. Provisioning the specification is the step you run later, on an environment that has no application.
 
 ### Objectives
-
 In this lab, you will:
-* Adjust configurations of FreeForm application namely **Scratch** that you created in the previous lab using **Application Creation Wizard**.
-* Add dimensions and members to the **Scratch** application using **Import Metadata** feature.
-* Understand an optimal configuration for **Period** dimension vis-a-vis **BSO** and **ASO** plan types.
+* Read a short FreeForm design for an application named **FinPlan**.
+* Run Modeler Standardize Spec and produce the specification, the Word document, and the Decision Audit.
+* Review the audit and confirm that the supplied calculation script is carried as written, and that a calculation described only in a sentence remains a review note.
 
 ### Prerequisites
-
 This lab assumes you have:
 * An Oracle EPM Enterprise Cloud subscription
-* Service administrator rights to the instance where you are going to create the FreeForm application
+* Service administrator rights to the instance used in the earlier labs
+* The EPM Agent Skills package for the current release, opened in an agent that can read the skills
+* Python 3.12 available for the Standardize Spec setup
 
 
-## Task 1: Dimension configuration
+## Task 1: Read the FreeForm design
 
-1. Navigate to dimensions in the application created in the previous lab. Click on **Overview** and the navigate to **Dimensions**.
-    ![Overview of the application](images/appoverview.png)
-    ![Go to application dimensions](images/appdimensions.png)
+1. Copy the design below into a text file named `FinPlan-design.md`. This file is the only input for this lab.
 
-2. When in **Dimensions** toggle or ensure that you have picked **All** in the dropdown.
-    ![Toggle to view all cubes dimensions](images/alldimensions.png)	
-    ![FiscalPeriod and Measures dimension for both cubes](images/measureaccount.png)
+    ```text
+    FreeForm application: FinPlan
 
-3. Create 3 more dimensions namely **Scenario**, **FiscalYear** and **Company**
-    ![Create additional dimensions](images/createdim.png)
-    ![Scenario dimension and its setup](images/scenariodim.png)
-    ![Scenario dimension created](images/scenariocreated.png)
+    Description: A quarterly revenue plan for one product line.
 
-4. Similary create **FiscalYear** and **Company**. Next we will import members into these dimensions using files.
-    ![Create FiscalYear and Company like Scenario dimension](images/fiscalyearcompany.png)
+    Application type: FreeForm
 
-5. Download the files with dimension members below to your local drive
+    Cube: RevCube, BSO
 
+    Dimensions and members:
+    - Account
+      - Revenue
+      - Units
+      - Price
+    - Entity
+      - Corp
+        - East
+        - West
+    - Period
+      - Q1
+        - Jan
+        - Feb
+        - Mar
+    - Scenario
+      - Actual
+      - Plan
 
-    * [Company dimension](https://c4u04.objectstorage.us-ashburn-1.oci.customer-oci.com/p/EcTjWk2IuZPZeNnD_fYMcgUhdNDIDA6rt9gaFj_WZMiL7VvxPBNMY60837hu5hga/n/c4u04/b/livelabsfiles/o/partner-solutions/freeformseries1/Company.csv)
-    * [Measures dimension](https://c4u04.objectstorage.us-ashburn-1.oci.customer-oci.com/p/EcTjWk2IuZPZeNnD_fYMcgUhdNDIDA6rt9gaFj_WZMiL7VvxPBNMY60837hu5hga/n/c4u04/b/livelabsfiles/o/partner-solutions/freeformseries1/Measures.csv)
-    * [FiscalYear dimension](https://c4u04.objectstorage.us-ashburn-1.oci.customer-oci.com/p/EcTjWk2IuZPZeNnD_fYMcgUhdNDIDA6rt9gaFj_WZMiL7VvxPBNMY60837hu5hga/n/c4u04/b/livelabsfiles/o/partner-solutions/freeformseries1/FiscalYear.csv)
-    * [FiscalPeriod dimension](https://c4u04.objectstorage.us-ashburn-1.oci.customer-oci.com/p/EcTjWk2IuZPZeNnD_fYMcgUhdNDIDA6rt9gaFj_WZMiL7VvxPBNMY60837hu5hga/n/c4u04/b/livelabsfiles/o/partner-solutions/freeformseries1/FiscalPeriod.csv)
-    * [Scenario dimension](https://c4u04.objectstorage.us-ashburn-1.oci.customer-oci.com/p/EcTjWk2IuZPZeNnD_fYMcgUhdNDIDA6rt9gaFj_WZMiL7VvxPBNMY60837hu5hga/n/c4u04/b/livelabsfiles/o/partner-solutions/freeformseries1/Scenario.csv)
+    Form: Revenue Plan
+    - Cube: RevCube
+    - Point of view: Scenario = Plan, Entity = East
+    - Columns: Jan, Feb, Mar
+    - Rows: Revenue, Units, Price
 
+    Calculation, script supplied:
+    Rule name: Set Revenue
+    Cube: RevCube
+    Script:
+    Revenue = Units * Price;
 
-6. From **Overview>Dimensions** hit **Import**.
-    ![Import dimensions](images/importdimensions.png)
+    Calculation, description only:
+    Spread the Plan revenue for Corp evenly across East and West.
+    ```
 
-7. Hit **Create** and navigate to select the downloaded files to build dimensions.
-    ![Create import dimension job](images/createimportjob.png)
-    ![Choose downloaded import files](images/choosedimfiles.png)
-    ![Run the import](images/clickimport.png)
-    Check the **Refresh Database if Import Metadata is successful** option and hit **OK**.
-    ![Check Refresh Database on the pop up window](images/refreshoption.png)
-    Job successfully submitted window appears - Hit **OK**.
-    ![Job successfully submitted window](images/jobsubmitted.png)
+2. Leave the **Scratch** application from Lab 3 as it is. This design is a separate example. It is not loaded into **Scratch**.
 
-8. Hit **Close** on open windows for the application and go to **Jobs** to check the status of dimension build.
-    ![Go to Jobs to check status of Import and Refresh Database](images/jobs.png)
-   
-   Check to ensure both **Import Metadata** and **Refresh Database** were successful. You have completed the build of dimensions.
-    ![Successful import and refresh jobs](images/jobsuccessful.png)
-   
+## Task 2: Standardize the design
 
-## Task 2: Tips and Techniques
-### Period dimension assignment
-You can confirm that your **FiscalPeriod** dimension is a **Period** or **Time** dimension by navigation to **Application>Overview>Dimensions** and checking the **time** icon on the cube in front of dimension name.
-	![Image alt text](images/timedimension.png)
+1. Download the skills from the same EPM environment you used in the earlier labs.
 
-Assigning the time or period dimension appropriately aids in two main aspects - 
+    1. Sign in to the environment.
+    2. On the Home page, click your user name, and then click **Downloads**.
+    3. Next to **EPM AI Skills**, click **Download** and save the zip file.
 
-* Ensuring seamless period mapping with **Data Integration** which is an integration layer for Cloud EPM applications. For more information check  [Data Integration](https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/diepm/integrations_about_110x65a03764.html)
-* For ASO (Aggregate Storage Option) databases in an application, setting a compression dimension ensures performant ASO databases. It is always recommended to make the most dense dimension in an ASO database as the compression dimension, yet at the same time Cloud EPM does not expose the ability to pick a compression dimension. By virue of picking a **Period** or **Time** dimension, ASO in Cloud EPM automatically makes that dimension (in this case **FiscalPeriod**) a compression dimension, thereby ensuring optimal performance.
+    The download is available after an application exists. **Scratch**, created in Lab 3, meets that requirement. For import steps, see [Downloading and Installing EPM Agent Skills](https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/downloading_and_installing_epm_ai_skills.html).
 
+2. Import that zip into an AI assistant your organization allows. Oracle has tested these skills with Claude, Claude Code, ChatGPT, and Codex. Keep the folders inside the zip intact. If the assistant cannot accept the whole zip, upload the zip in the chat and ask it to use the skills in that conversation.
 
-### Additional Tips and Techniques
-A following workshop will share tips and techniques on optimizing FreeForm applications in areas of - 
-* How to design optimal Data forms in absence of start and end periods from scenario management. For more information check [Designing Data Forms](https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/pfusa/forms.html)
-* Using subvars and groovy business rules to create data form open and close periods. For more information check [About Substitution Variables](https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/pfusa/about_substitution_variables.html)
-* Using groovy business rules to ensure focused data pushes between ASO and BSO plan types. For more information check [Groovy business rules](https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/groovy-tutorial-introduction/index.html#introduction)
+3. In the same chat, upload `FinPlan-design.md` and send this request:
+
+    ```text
+    Standardize my selected requirements document for a FreeForm application and return the specification JSON, Word document, and Decision Audit without provisioning.
+    ```
+
+4. Wait until the assistant returns three files: the specification JSON, the Word document, and the Decision Audit. Leave those files unchanged.
+
+## Task 3: Review the Decision Audit
+
+1. Open the Decision Audit and confirm these four results:
+
+    * The specification names **FinPlan**, FreeForm, and the **RevCube** BSO cube.
+    * **Set Revenue** contains `Revenue = Units * Price;` as written in the design.
+    * The sentence about spreading Plan revenue has no script under it.
+    * **Scratch** is unchanged, and no new application was created.
+
+2. For a closer look, compare the audit with `FinPlan-design.md`. Account, Entity, Period, and Scenario should list the same members, and **Revenue Plan** should show Scenario Plan, Entity East, columns Jan through Mar, and rows Revenue, Units, and Price.
+
+3. The earlier labs built and optimized **Scratch**. This lab leaves that application as it is. App Builder can provision the **FinPlan** specification later, on an environment that has no Planning application. After that provision finishes, Design Report records the observed design.
 
 ## Acknowledgements
-* **Author** - Vatsal Gaonkar, Director, Digital Core Modernization, PwC
-* **Last Updated By/Date** - Vatsal Gaonkar, March 2026
+
+* **Author** - Vatsal Gaonkar, Partner, Grant Thornton Advisors LLC
+* **Last Updated By/Date** - Vatsal Gaonkar, December 2026

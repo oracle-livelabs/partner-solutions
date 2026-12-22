@@ -87,5 +87,5 @@ A following workshop will share tips and techniques on optimizing FreeForm appli
 * Using groovy business rules to ensure focused data pushes between ASO and BSO plan types. For more information check [Groovy business rules](https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/groovy-tutorial-introduction/index.html#introduction)
 
 ## Acknowledgements
-* **Author** - Vatsal Gaonkar, Director, Digital Core Modernization, PwC
-* **Last Updated By/Date** - Vatsal Gaonkar, March 2026
+* **Author** - Vatsal Gaonkar, Partner, Grant Thornton Advisors LLC
+* **Last Updated By/Date** - Vatsal Gaonkar, December 2026
