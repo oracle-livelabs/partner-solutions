@@ -26,7 +26,9 @@ This workshop and its constituent labs assume you have:
 * EPM Enterprise Cloud subscription
 * Basic knowledge about Cloud EPM platform
 * Basic knowledge of Oracle EPM AI Skills
+* The EPM Agent Skills package from the current EPM release opened in an agent that can read the skills
 * Agent clients such as Codex, Claude, Cursor etc.
+* Python 3.12 available for Standarize Spec setup
 
 ## Learn More
 
