@@ -2,7 +2,7 @@
 
 ## Introduction
 
-You can also use the **Application Creation Wizard** in Oracle Cloud EPM to create FreeForm applications. This lab will walk you through the steps of creating a FreeForm application with multiple plan types or cubes. For more information check [Managing cubes](https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/pfusa/plantype.html)
+You can also use the **Application Creation Wizard** in Oracle Cloud EPM to create FreeForm applications. This lab will walk you through the steps of creating a FreeForm application with multiple plan types or cubes. For more information check [Managing cubes](https://docs.oracle.com/en/cloud/saas/freeform/freef/managing_cubes.html)
 
 Estimated Lab Time: 8 minutes
 
@@ -61,9 +61,9 @@ This lab assumes you have:
 
 *Learn more about FreeForm applications by using the links below*
 
-* [Create using Application Creation Wizard](https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/pfusa/creating_a_freeform_app_using_the_application_creation_wizard.html)
-* [FreeForm Apps FAQs](https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/pfusa/freeform_apps_faq.html)
+* [Create using Application Creation Wizard](https://docs.oracle.com/en/cloud/saas/freeform/freef/freeform_app_crt.html)
+* [FreeForm Apps FAQs](https://docs.oracle.com/en/cloud/saas/freeform/freef/freeform_apps_faq.html)
 
 ## Acknowledgements
-* **Author** - Vatsal Gaonkar, Director, Digital Core Modernization, PwC
-* **Last Updated By/Date** - Vatsal Gaonkar, March 2026
+* **Author** - Vatsal Gaonkar, Partner, Grant Thornton Advisors LLC
+* **Last Updated By/Date** - Vatsal Gaonkar, December 2026
